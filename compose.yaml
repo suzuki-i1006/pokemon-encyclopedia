@@ -1,12 +1,28 @@
 services:
-  app:
+  pokedex:
     build:
       context: .
+    working_dir: /app
     tty: true
     volumes:
-      - ./src:/app
+      - .:/app
+      - /app/node_modules
     environment:
       - WATCHPACK_POLLING=true
-    command: sh -c "npm run dev"
+    command: sh -c "npm install && npm run dev:pokedex"
     ports:
       - "3000:3000"
+
+  admin:
+    build:
+      context: .
+    working_dir: /app
+    tty: true
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - WATCHPACK_POLLING=true
+    command: sh -c "npm install && npm run dev:admin"
+    ports:
+      - "3001:3001"

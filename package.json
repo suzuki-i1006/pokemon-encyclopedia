@@ -1,0 +1,11 @@
+{
+  "name": "pokemon-encyclopedia",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:pokedex": "npm run dev --workspace @pokemon-encyclopedia/pokedex",
+    "dev:admin": "npm run dev --workspace @pokemon-encyclopedia/admin",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}
